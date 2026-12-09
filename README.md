@@ -4,7 +4,7 @@
 
 ![CodeVerse cinematic experience](public/codeverse-tour.gif)
 
-The animation fades between real browser captures of the landing page and the live repository explorer.
+The animation fades between real browser captures of the landing page and the live repository explorer. The current live site also includes the new construction introduction.
 
 ### Screenshots
 
@@ -15,6 +15,8 @@ The animation fades between real browser captures of the landing page and the li
 ## What works
 
 - Cinematic, responsive landing page with a procedural Three.js city, orbital ring, star field, architectural windows, bloom, fog and lighting.
+- Eight-second rendered tower construction intro with foundation strike, staged steel/glass assembly, city awakening, skip/replay, muted sound cue and reduced-motion bypass.
+- Dark and light theme switch with saved preference.
 - Smooth Lenis scrolling and GSAP ScrollTrigger section choreography.
 - Public GitHub repository validation, metadata, languages and recursive file tree retrieval.
 - Repository-derived procedural city layout with deterministic file placement, file-size-based height, and extension color mapping.

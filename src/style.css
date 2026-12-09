@@ -21,3 +21,5 @@ html[data-theme=light] .site-shell{background:#e9f4fb;color:#10283c}html[data-th
 @media(max-width:720px){.closing{min-height:490px}.closing-content{transform:translateY(65px)}}
 .closing-content>.brand{font-size:24px}.closing-content>.brand .brand-mark{width:29px;height:29px}.closing-content>p{font-size:13px}
 .footer-col .planned-link{display:block;color:#60738a;font-size:10px;line-height:1.9}
+.explorer-sidebar-toggle{display:none}
+@media(max-width:720px){.explorer-sidebar-toggle{display:grid;place-items:center;margin-left:auto}.repo-sidebar.mobile-open{display:block;position:absolute;inset:0 auto 0 0;width:min(300px,86vw);z-index:10;box-shadow:18px 0 40px #000b;overflow-y:auto}.explorer-tabs{margin-left:auto}.explorer-sidebar-toggle+.close-explorer{margin-left:0}}

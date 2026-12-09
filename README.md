@@ -1,10 +1,12 @@
+<p align="center"><img src="public/codeverse-mark-animated.svg" width="72" alt="Animated CodeVerse cube logo" /></p>
+
 # CodeVerse
 
 **Every line builds a universe.** CodeVerse turns a public GitHub repository into an interactive, procedural 3D city. Repository facts come from GitHub's public REST API; the scene is generated in the browser with React Three Fiber.
 
 ![CodeVerse cinematic experience](public/codeverse-tour.gif)
 
-The animation fades between real browser captures of the landing page and the live repository explorer. The current live site also includes the new construction introduction.
+The animation records browser captures of the landing page and repository explorer. The current site includes the real-time tower construction introduction.
 
 ### Screenshots
 
@@ -21,11 +23,11 @@ The animation fades between real browser captures of the landing page and the li
 - Public GitHub repository validation, metadata, languages and recursive file tree retrieval.
 - Repository-derived procedural city layout with deterministic file placement, file-size-based height, and extension color mapping.
 - Explorer file search and extension filter, file selection, source preview for files up to 120 KB, GitHub file links, repository stats and language breakdown.
-- Camera orbit controls, scene reset, fullscreen, screenshot/print action, responsive explorer panels, reduced motion CSS and a browser-native WebGL fallback.
+- Camera orbit controls, scene reset, fullscreen, screenshot action, responsive explorer panels, reduced motion styling.
 - On-demand recent commits and contributor lists retrieved from GitHub.
 - Clear handling for invalid or unavailable repositories, GitHub rate limits, oversized source previews and GitHub's truncated recursive tree responses.
 
-Historical commit trees and commit-by-commit city reconstruction are not implemented yet. Recent commit messages and public contributors are retrieved on demand. No repository metrics are fabricated.
+Historical commit trees, dependency paths, repository comparison, district grouping and commit-by-commit city reconstruction are not implemented yet. The landing construction chapter currently uses CSS geometry; the introduction and hero use real-time 3D. Recent commit messages and public contributors are retrieved on demand. A truncated GitHub tree is marked as incomplete. No repository metrics are fabricated.
 
 ## Architecture
 

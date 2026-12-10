@@ -27,7 +27,7 @@ The animation records browser captures of the landing page and repository explor
 - On-demand recent commits and contributor lists retrieved from GitHub.
 - Clear handling for invalid or unavailable repositories, GitHub rate limits, oversized source previews and GitHub's truncated recursive tree responses.
 
-Historical commit trees, dependency paths, repository comparison, district grouping and commit-by-commit city reconstruction are not implemented yet. The landing construction chapter currently uses CSS geometry; the introduction and hero use real-time 3D. Recent commit messages and public contributors are retrieved on demand. A truncated GitHub tree is marked as incomplete. No repository metrics are fabricated.
+Historical commit trees, dependency paths, repository comparison, district grouping and commit-by-commit city reconstruction are not implemented yet. The construction chapter uses five real-time 3D stages with reversible scroll-driven floor assembly. The introduction and hero also use real-time 3D. Recent commit messages and public contributors are retrieved on demand. A truncated GitHub tree is marked as incomplete. No repository metrics are fabricated.
 
 ## Architecture
 

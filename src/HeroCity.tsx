@@ -40,7 +40,7 @@ export function WindowGrid({h,w,color,seed}:{h:number,w:number,color:string,seed
  useLayoutEffect(()=>{for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){const i=row*cols+col;dummy.rotation.set(0,0,0);dummy.position.set((col-(cols-1)/2)*w*.17,.22+row*(h-.4)/rows,w*.515);dummy.scale.set(w*.125,.055,.003);dummy.updateMatrix();front.current?.setMatrixAt(i,dummy.matrix);dummy.position.set(w*.515,.22+row*(h-.4)/rows,(col-(cols-1)/2)*w*.17);dummy.rotation.y=Math.PI/2;dummy.updateMatrix();side.current?.setMatrixAt(i,dummy.matrix);const lit=((row*17+col*13+seed*23)%11)>1;const c=new Color(lit?((row+col+seed)%18===0?'#d8f4ff':color):'#061527');front.current?.setColorAt(i,c);side.current?.setColorAt(i,c)}for(const mesh of [front,side])if(mesh.current){mesh.current.instanceMatrix.needsUpdate=true;if(mesh.current.instanceColor)mesh.current.instanceColor.needsUpdate=true}},[rows,cols,count,w,h,color,seed]);
  return <><instancedMesh ref={front} args={[undefined,undefined,count]}><planeGeometry args={[1,1]}/><meshBasicMaterial vertexColors toneMapped={false} side={2}/></instancedMesh><instancedMesh ref={side} args={[undefined,undefined,count]}><planeGeometry args={[1,1]}/><meshBasicMaterial vertexColors toneMapped={false} side={2}/></instancedMesh></>
 }
-function Tower({spec,index}:{spec:TowerSpec,index:number}){
+export function Tower({spec,index}:{spec:TowerSpec,index:number}){
  const {x,z,h,w,kind,light}=spec,central=kind===0;
  const tiers=central?3:kind===1?2:1;
  const bodyH=h*(central?.69:kind===1?.73:.82);

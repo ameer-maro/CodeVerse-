@@ -1,4 +1,17 @@
-<p align="center"><img src="public/codeverse-mark-animated.svg" width="72" alt="Animated CodeVerse cube logo" /></p>
+<div align="center">
+
+<img src="public/codeverse-mark-animated.svg" width="100" alt="Animated CodeVerse cube"/>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:07111f,50:123c75,100:38bdf8&height=190&section=header&text=CODEVERSE&fontSize=65&fontColor=ffffff&animation=fadeIn" width="100%" alt="CodeVerse banner"/>
+
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=23&duration=2800&pause=700&color=38BDF8&center=true&vCenter=true&width=700&lines=Every+line+builds+a+universe.;Repositories+become+cities.;Explore+code+in+three+dimensions." alt="Animated tagline"/>
+
+[![Repository](https://img.shields.io/badge/GitHub-Explore_repository-181717?style=for-the-badge&logo=github)](https://github.com/ameer-maro/CodeVerse-)
+[![Creator](https://img.shields.io/badge/Creator-Ameer_Marwan-0284c7?style=for-the-badge)](https://github.com/ameer-maro)
+
+[Experience](#the-experience) · [Features](#what-works) · [Architecture](#architecture) · [Installation](#run-locally)
+
+</div>
 
 # CodeVerse
 
@@ -13,6 +26,75 @@ The animation records browser captures of the landing page and repository explor
 | Cinematic landing page | Live repository explorer |
 | --- | --- |
 | ![CodeVerse landing page](public/codeverse-preview.jpg) | ![CodeVerse repository explorer](public/codeverse-explorer.jpg) |
+
+
+## The experience
+
+> A repository is not just a list of files. It is an architecture waiting to be explored.
+
+```mermaid
+mindmap
+  root((CodeVerse))
+    Cinematic experience
+      Tower construction
+      Interactive code wallpaper
+      Scroll choreography
+    Repository intelligence
+      Real GitHub metadata
+      Languages
+      Commit history
+      Contributors
+    Spatial exploration
+      Folder districts
+      File buildings
+      Import links
+      Source preview
+    Accessibility
+      Reduced motion
+      Responsive layout
+      Light and dark themes
+```
+
+### From foundation to skyline
+
+| Chapter | Experience |
+|---|---|
+| 01 · Foundation | The tower construction sequence begins |
+| 02 · Assembly | Steel and glass structures rise in stages |
+| 03 · Awakening | The procedural city comes alive |
+| 04 · Discovery | Enter a public GitHub repository |
+| 05 · Exploration | Navigate districts, inspect files and explore history |
+
+### Explore a repository
+
+```mermaid
+sequenceDiagram
+  actor U as Explorer
+  participant C as CodeVerse
+  participant G as GitHub API
+  participant S as 3D Scene
+  U->>C: Enter public repository
+  C->>G: Request metadata and tree
+  G-->>C: Repository data
+  C->>S: Build deterministic city
+  S-->>U: Interactive buildings
+  U->>C: Select a file
+  C->>G: Request source
+  G-->>C: Source content
+  C-->>U: Display source preview
+```
+
+### The visual language
+
+| Visual element | Meaning |
+|---|---|
+| 🏙️ District | Parent folder |
+| 🏢 Building | Individual file |
+| 📏 Height | Bounded file-size mapping |
+| 🎨 Color | File extension |
+| 🔗 Connection | Resolved source import |
+| ✨ Highlight | Selected file |
+
 
 ## What works
 
@@ -83,3 +165,29 @@ Import the repository as a Vite project. Vercel detects the build command `npm r
 ## Developer
 
 Created by [Ameer Marwan](https://github.com/ameer-maro).
+
+## Engineering boundaries
+
+| Capability | Status |
+|---|---|
+| Public repository exploration | Implemented |
+| Historical commit trees | Implemented |
+| Import connections from retrieved source | Implemented |
+| Repository comparison | Not implemented |
+| Full added/removed particle transitions | Not implemented |
+
+The city is a procedural visualization, not a literal measure of code quality. Private repositories are not supported by the unauthenticated workflow. GitHub rate limits and truncated trees can affect completeness.
+
+## Project ecosystem
+
+Explore more creations from [Ameer Marwan](https://github.com/ameer-maro): [AstraForge](https://github.com/ameer-maro/AstraForge) · [OpCode](https://github.com/ameer-maro/OpCode) · [AgriPulse](https://github.com/ameer-maro/AgriPulse) · [Peel-Lab](https://github.com/ameer-maro/Peel-Lab).
+
+<div align="center">
+
+<img src="public/codeverse-mark-animated.svg" width="60" alt="CodeVerse animated mark"/>
+
+**Build. Explore. Discover.**
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:07111f,100:38bdf8&height=110&section=footer" width="100%" alt="CodeVerse footer"/>
+
+</div>

@@ -6,11 +6,11 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { SkipForward, Volume2, VolumeX } from 'lucide-react';
 
-type Props={onFinish:()=>void};
+type Props={onFinish:()=>void;day?:boolean};
 const clamp=(v:number)=>Math.max(0,Math.min(1,v));
 const ease=(v:number)=>{const n=clamp(v);return n*n*(3-2*n)};
 const dummy=new Object3D();
-function Construction({progress}:{progress:React.MutableRefObject<number>}){
+function Construction({progress,day=false}:{progress:React.MutableRefObject<number>;day?:boolean}){
  const floors=useRef<InstancedMesh>(null),beams=useRef<InstancedMesh>(null),glass=useRef<InstancedMesh>(null),windows=useRef<InstancedMesh>(null),district=useRef<InstancedMesh>(null),districtWindows=useRef<InstancedMesh>(null),districtRoofs=useRef<InstancedMesh>(null);
  const shock=useRef<Mesh>(null),spark=useRef<Mesh>(null),ring=useRef<Mesh>(null),beam=useRef<Mesh>(null),grid=useRef<GridHelper>(null),bracket=useRef<Group>(null);
  const {camera}=useThree();
@@ -33,9 +33,9 @@ function Construction({progress}:{progress:React.MutableRefObject<number>}){
   const y=4.5+ascend*4-awake*4.7;const z=11-ascend*2+awake*5;camera.position.lerp(new Vector3(0,y,z),.09);camera.lookAt(0,1.8+ascend*1.2-awake*1.2,0);state.scene.fog!.color.set('#030917');
  });
  return <>
-  <color attach="background" args={['#020711']}/><fog attach="fog" args={['#030917',12,39]}/><ambientLight intensity={.34}/><pointLight position={[1,7,5]} color="#30bfff" intensity={15} distance={25}/><pointLight position={[-5,3,-5]} color="#0a5aff" intensity={8} distance={20}/><spotLight position={[0,11,2]} color="#d6f6ff" intensity={15} angle={.4} penumbra={.85}/>
-  <Stars radius={45} depth={30} count={850} factor={2} saturation={.2} fade speed={.25}/>
-  <mesh position={[0,-.04,0]} rotation={[-Math.PI/2,0,0]}><planeGeometry args={[45,45]}/><meshStandardMaterial color="#020812" metalness={.85} roughness={.28}/></mesh>
+  <color attach="background" args={[day?'#b9daf1':'#020711']}/><fog attach="fog" args={[day?'#a6cce8':'#030917',12,39]}/><ambientLight intensity={day?1.3:.34}/><hemisphereLight args={[day?'#f4fbff':'#224466',day?'#83a8c3':'#071324',day?2:.3]}/><pointLight position={[1,7,5]} color="#30bfff" intensity={15} distance={25}/><pointLight position={[-5,3,-5]} color="#0a5aff" intensity={8} distance={20}/><spotLight position={[0,11,2]} color="#d6f6ff" intensity={15} angle={.4} penumbra={.85}/>
+  {!day&&<Stars radius={45} depth={30} count={850} factor={2} saturation={.2} fade speed={.25}/>}
+  <mesh position={[0,-.04,0]} rotation={[-Math.PI/2,0,0]}><planeGeometry args={[45,45]}/><meshStandardMaterial color={day?"#6287a3":"#020812"} metalness={.85} roughness={.28}/></mesh>
   <gridHelper ref={grid} visible={false} args={[24,48,'#0a8acf','#082039']} position={[0,.005,0]}/>
   <mesh ref={shock} position={[0,.025,0]} rotation={[-Math.PI/2,0,0]}><ringGeometry args={[.18,.195,96]}/><meshBasicMaterial color="#30d7ff" transparent opacity={0} toneMapped={false}/></mesh>
   <mesh ref={spark} position={[0,7,0]}><sphereGeometry args={[1,12,12]}/><meshBasicMaterial color="#b9faff" toneMapped={false}/></mesh>
@@ -52,9 +52,9 @@ function Construction({progress}:{progress:React.MutableRefObject<number>}){
   <EffectComposer multisampling={0}><Bloom intensity={1.15} luminanceThreshold={.45} mipmapBlur/></EffectComposer>
  </>
 }
-export default function CinematicIntro({onFinish}:Props){
+export default function CinematicIntro({onFinish,day=false}:Props){
  const progress=useRef(0),[ready,setReady]=useState(false),[stage,setStage]=useState(0),[muted,setMuted]=useState(true);
  useEffect(()=>{if(!ready)return;const state={value:0};const animation=gsap.to(state,{value:1,duration:8,ease:'none',onUpdate:()=>{progress.current=state.value;setStage(Math.min(4,Math.floor(state.value*5)))},onComplete:onFinish});return()=>{animation.kill()}},[ready,onFinish]);
  const playTone=()=>{setMuted(v=>!v);if(!muted)return;try{const ctx=new AudioContext();const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(70,ctx.currentTime);osc.frequency.exponentialRampToValueAtTime(240,ctx.currentTime+.22);gain.gain.setValueAtTime(.0001,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.035,ctx.currentTime+.06);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.4);osc.connect(gain).connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.42);osc.onended=()=>void ctx.close()}catch{setMuted(true)}};
- return <div className="cinematic-intro" aria-label="CodeVerse tower construction introduction"><Canvas dpr={[1,Math.min(1.5,window.devicePixelRatio||1)]} camera={{position:[0,6.2,19],fov:45}} gl={{antialias:false,toneMapping:ACESFilmicToneMapping,powerPreference:'high-performance'}} onCreated={()=>setReady(true)}><Construction progress={progress}/></Canvas><div className="intro-vignette"/><div className="intro-hud"><span>CODEVERSE / ORIGIN SEQUENCE</span><span>0{stage+1} / 05</span></div><div className="intro-caption"><span>{['THE FOUNDATION','THE CONSTRUCTION','THE ASCENSION','THE AWAKENING','A UNIVERSE IS BORN'][stage]}</span><strong>{stage===4?'Every Line Builds a Universe.':'An entire universe begins with one line.'}</strong></div><div className="intro-actions"><button onClick={playTone} aria-label={muted?'Enable intro sound':'Mute intro sound'}>{muted?<VolumeX size={16}/>:<Volume2 size={16}/>}</button><button onClick={onFinish}>Skip Intro <SkipForward size={16}/></button></div><div className="intro-progress"><i style={{animationPlayState:ready?'running':'paused'}}/></div></div>
+ return <div className="cinematic-intro" aria-label="CodeVerse tower construction introduction"><Canvas dpr={[1,Math.min(1.5,window.devicePixelRatio||1)]} camera={{position:[0,6.2,19],fov:45}} gl={{antialias:false,toneMapping:ACESFilmicToneMapping,powerPreference:'high-performance'}} onCreated={()=>setReady(true)}><Construction progress={progress} day={day}/></Canvas><div className="intro-vignette"/><div className="intro-hud"><span>CODEVERSE / ORIGIN SEQUENCE</span><span>0{stage+1} / 05</span></div><div className="intro-caption"><span>{['THE FOUNDATION','THE CONSTRUCTION','THE ASCENSION','THE AWAKENING','A UNIVERSE IS BORN'][stage]}</span><strong>{stage===4?'Every Line Builds a Universe.':'An entire universe begins with one line.'}</strong></div><div className="intro-actions"><button onClick={playTone} aria-label={muted?'Enable intro sound':'Mute intro sound'}>{muted?<VolumeX size={16}/>:<Volume2 size={16}/>}</button><button onClick={onFinish}>Skip Intro <SkipForward size={16}/></button></div><div className="intro-progress"><i style={{animationPlayState:ready?'running':'paused'}}/></div></div>
 }

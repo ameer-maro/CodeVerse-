@@ -17,6 +17,7 @@ The animation records browser captures of the landing page and repository explor
 ## What works
 
 - Cinematic, responsive landing page with a procedural Three.js city, orbital ring, star field, architectural windows, bloom, fog and lighting.
+- Interactive live-code wallpaper using one Canvas 2D layer: pointer-activated source fragments, fading trails, touch ripples, subtle links and particles, with adaptive density and reduced-motion support.
 - Eight-second rendered tower construction intro with foundation strike, staged steel/glass assembly, city awakening, skip/replay, muted sound cue and reduced-motion bypass.
 - Dark and light theme switch with saved preference.
 - Smooth Lenis scrolling and GSAP ScrollTrigger section choreography.

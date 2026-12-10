@@ -24,10 +24,10 @@ The animation records browser captures of the landing page and repository explor
 - Repository-derived procedural city layout with deterministic file placement, file-size-based height, and extension color mapping.
 - Explorer file search and extension filter, file selection, source preview for files up to 120 KB, GitHub file links, repository stats and language breakdown.
 - Camera orbit controls, scene reset, fullscreen, screenshot action, responsive explorer panels, reduced motion styling.
-- On-demand recent commits and contributor lists retrieved from GitHub.
+- On-demand recent commits and contributor lists retrieved from GitHub. Selecting a commit loads its actual tree and reconstructs the city.
 - Clear handling for invalid or unavailable repositories, GitHub rate limits, oversized source previews and GitHub's truncated recursive tree responses.
 
-Historical commit trees, dependency paths, repository comparison, district grouping and commit-by-commit city reconstruction are not implemented yet. The construction chapter uses five real-time 3D stages with reversible scroll-driven floor assembly. The introduction and hero also use real-time 3D. Recent commit messages and public contributors are retrieved on demand. A truncated GitHub tree is marked as incomplete. No repository metrics are fabricated.
+The explorer now places files in deterministic folder districts, resolves links from imports in retrieved source files, and can load historical commit trees on demand. Repository comparison and full added/removed particle transitions are not implemented yet. The construction chapter uses five real-time 3D stages with reversible scroll-driven floor assembly. The introduction and hero also use real-time 3D. Recent commit messages and public contributors are retrieved on demand. A truncated GitHub tree is marked as incomplete. No repository metrics are fabricated.
 
 ## Architecture
 
@@ -52,7 +52,7 @@ flowchart LR
 | File | Building |
 | File size | Building height (bounded for the scene) |
 | File extension | Emissive building color |
-| Stable tree order | Reproducible city position |
+| Parent folder and stable path | Reproducible district and building position |
 | Selected file | Highlighted structure and source panel |
 
 ## Stack
